@@ -1,6 +1,6 @@
 ; Inno Setup script - compile with Inno Setup 6 after running build.bat
 #define MyAppName "Kinect VMD Polish"
-#define MyAppVersion "1.70.6"
+#define MyAppVersion "1.71.0"
 #define MyAppPublisher "Ryan McBride"
 
 [Setup]
