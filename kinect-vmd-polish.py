@@ -4079,11 +4079,22 @@ class App(tk.Tk):
             try:
                 if cls in ("Frame", "Labelframe", "Toplevel"):
                     widget.config(bg=pal["bg"])
-                elif cls in ("Label", "Checkbutton", "Radiobutton"):
+                elif cls == "Label":
+                    widget.config(bg=pal["bg"], fg=pal["fg"])
+                elif cls in ("Checkbutton", "Radiobutton"):
                     widget.config(bg=pal["bg"], fg=pal["fg"],
                                   activebackground=pal["bg"],
                                   activeforeground=pal["fg"],
                                   selectcolor=pal["field"])
+                elif cls == "Canvas":
+                    # Graph canvas keeps its own dark bg; the
+                    # scroll canvas follows the theme.
+                    if widget is not self.canvas:
+                        widget.config(bg=pal["bg"])
+                elif cls == "Scrollbar":
+                    widget.config(bg=pal["button"],
+                                  troughcolor=pal["trough"],
+                                  activebackground=pal["active"])
                 elif cls == "Button":
                     widget.config(bg=pal["button"], fg=pal["fg"],
                                   activebackground=pal["active"],
