@@ -85,6 +85,9 @@ Or run the raw script (Python from python.org includes Tkinter):
 py kinect-vmd-polish.py
 ```
 
+Drag-and-drop is Windows-only for now; on Linux use File > Open
+motion / Open model and File > Batch clean folder.
+
 ## Dependencies
 
 - **Windows installer / portable exe**: none. Python and Tk are
