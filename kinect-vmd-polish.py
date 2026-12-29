@@ -27,7 +27,7 @@ import tkinter as tk
 import unicodedata
 import urllib.request
 
-VERSION = "1.70.4"
+VERSION = "1.70.5"
 UPDATE_REPO = "Ryan10123/kinect-vmd-polish"
 UPDATE_ASSET = "Kinect-VMD-Polish.exe"
 
@@ -3366,6 +3366,7 @@ class App(tk.Tk):
         self.raise_by = tk.DoubleVar(value=self.cfg['raise'])
         self.floor = tk.DoubleVar(value=self.cfg['floor'])
         self.guide = tk.BooleanVar(value=self.cfg['guide'])
+        self.dark_theme = tk.BooleanVar(value=self.cfg.get('dark_theme', False))
         self.easy_mode = tk.BooleanVar(value=self.cfg.get('easy_mode', False))
         self.barefoot = tk.BooleanVar(value=self.cfg.get('barefoot', False))
         self.remove_frozen = tk.BooleanVar(value=False)
@@ -3694,6 +3695,8 @@ class App(tk.Tk):
             self.apply_language()
         self._update_barefoot_hint()
         self.draw()
+        if self.dark_theme.get():
+            self.apply_theme()
         self.after(400, self._capture_geometry_baseline)
         # Quiet update check shortly after launch; only speaks
         # up when a newer release exists (Help > Check for
@@ -3982,6 +3985,9 @@ class App(tk.Tk):
                                      variable=self.smart_thin)
         options_menu.add_checkbutton(label=L("Foot contact markers", "足の接地マーカー"),
                                      variable=self.contact_marks)
+        options_menu.add_checkbutton(label=L("Dark theme", "ダークテーマ"),
+                                     variable=self.dark_theme,
+                                     command=self.apply_theme)
         options_menu.add_separator()
         for algo, label in (("classic", L("Auto algorithm: Classic",
                                           "自動アルゴリズム: クラシック")),
@@ -4051,6 +4057,56 @@ class App(tk.Tk):
             "smooth jitter, and thin keyframes.\n\n"
             "Original files are never overwritten unless you confirm it.\n\n"
             "Icon: Lucide \"footprints\" (ISC License, lucide.dev).")
+
+    def apply_theme(self):
+        """Dark/light theme (Ryan, 2026-12-28): walk every
+        widget and repaint from a palette. The graph canvas is
+        already dark in both themes, so it is left alone;
+        severity-colored labels keep their color, set by draw."""
+        dark = bool(self.dark_theme.get())
+        pal = ({"bg": "#1e1e1e", "fg": "#e8e8e8",
+                "field": "#2d2d2d", "button": "#333333",
+                "active": "#3d3d3d", "trough": "#2d2d2d"}
+               if dark else
+               {"bg": "#f0f0f0", "fg": "#000000",
+                "field": "#ffffff", "button": "#f0f0f0",
+                "active": "#e5e5e5", "trough": "#e5e5e5"})
+        self.cfg["dark_theme"] = dark
+        save_config(self.cfg)
+
+        def paint(widget):
+            cls = widget.winfo_class()
+            try:
+                if cls in ("Frame", "Labelframe", "Toplevel"):
+                    widget.config(bg=pal["bg"])
+                elif cls in ("Label", "Checkbutton", "Radiobutton"):
+                    widget.config(bg=pal["bg"], fg=pal["fg"],
+                                  activebackground=pal["bg"],
+                                  activeforeground=pal["fg"],
+                                  selectcolor=pal["field"])
+                elif cls == "Button":
+                    widget.config(bg=pal["button"], fg=pal["fg"],
+                                  activebackground=pal["active"],
+                                  activeforeground=pal["fg"])
+                elif cls in ("Entry", "Listbox", "Text", "Spinbox"):
+                    widget.config(bg=pal["field"], fg=pal["fg"],
+                                  insertbackground=pal["fg"])
+                elif cls == "Scale":
+                    widget.config(bg=pal["bg"], fg=pal["fg"],
+                                  troughcolor=pal["trough"],
+                                  activebackground=pal["active"])
+                elif cls == "Menu":
+                    widget.config(bg=pal["bg"], fg=pal["fg"],
+                                  activebackground=pal["active"],
+                                  activeforeground=pal["fg"])
+            except tk.TclError:
+                pass
+            for child in widget.winfo_children():
+                paint(child)
+
+        paint(self)
+        self.config(bg=pal["bg"])
+        self.draw()
 
     def check_for_updates(self, quiet=False):
         """GitHub Releases updater (Ryan, 2026-12-28): check in
@@ -4398,7 +4454,7 @@ class App(tk.Tk):
 
     def on_close(self):
         self._remember_geometry()
-        self.cfg.update(guide=self.guide.get(), easy_mode=bool(self.easy_mode.get()), barefoot=bool(self.barefoot.get()), write_note=bool(self.write_note.get()), smooth=self.smooth.get(), thin=self.thin.get(), center_lift=self.center_lift.get(),
+        self.cfg.update(guide=self.guide.get(), dark_theme=bool(self.dark_theme.get()), easy_mode=bool(self.easy_mode.get()), barefoot=bool(self.barefoot.get()), write_note=bool(self.write_note.get()), smooth=self.smooth.get(), thin=self.thin.get(), center_lift=self.center_lift.get(),
                         **{"raise": self.raise_by.get(),
                            "floor": self.floor.get(),
                            "speed": self.speed.get(),
@@ -5925,7 +5981,7 @@ class App(tk.Tk):
                 frozen_count, max(end - start + 1, 1)) \
                 if self.remove_frozen.get() else 0
             status_fg = SEVERITY_COLORS[frozen_sev] \
-                if frozen_sev >= 2 else "#555"
+                if frozen_sev >= 2 else ("#aaaaaa" if self.dark_theme.get() else "#555")
             self.status.config(text=status_text, fg=status_fg)
             if hasattr(self, "easy_status"):
                 self.easy_status.config(text=status_text, fg=status_fg)
