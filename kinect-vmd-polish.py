@@ -27,7 +27,7 @@ import tkinter as tk
 import unicodedata
 import urllib.request
 
-VERSION = "1.70.5"
+VERSION = "1.70.6"
 UPDATE_REPO = "Ryan10123/kinect-vmd-polish"
 UPDATE_ASSET = "Kinect-VMD-Polish.exe"
 
@@ -4233,7 +4233,16 @@ class App(tk.Tk):
                 "  timeout /t 1 /nobreak >nul\r\n"
                 "  goto wait\r\n"
                 ")\r\n"
+                # Let the old process finish cleaning its
+                # PyInstaller temp dir before relaunching;
+                # starting instantly raced it once (DLL error).
+                "timeout /t 2 /nobreak >nul\r\n"
+                ":move\r\n"
                 f'move /y "{dest}" "{exe}" >nul\r\n'
+                "if errorlevel 1 (\r\n"
+                "  timeout /t 1 /nobreak >nul\r\n"
+                "  goto move\r\n"
+                ")\r\n"
                 f'start "" "{exe}"\r\n'
                 'del "%~f0"\r\n')
         subprocess.Popen(
