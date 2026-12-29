@@ -27,7 +27,7 @@ import tkinter as tk
 import unicodedata
 import urllib.request
 
-VERSION = "1.70.5.2"
+VERSION = "1.70.5.3"
 UPDATE_REPO = "Ryan10123/kinect-vmd-polish"
 UPDATE_ASSET = "Kinect-VMD-Polish.exe"
 
@@ -4261,10 +4261,19 @@ class App(tk.Tk):
                 "  timeout /t 1 /nobreak >nul\r\n"
                 "  goto move\r\n"
                 ")\r\n"
+                # Clear PyInstaller onefile env vars inherited
+                # from the old process; otherwise the new exe
+                # looks for its DLL in the old temp dir.
+                "set _MEIPASS=\r\n"
+                "set _PYI_APPLICATION_HOME_DIR=\r\n"
+                "set _PYI_ARCHIVE_FILE=\r\n"
+                "set _PYI_PARENT_PROCESS_LEVEL=\r\n"
                 f'start "" "{exe}"\r\n'
                 'del "%~f0"\r\n')
+        env = {k: v for k, v in os.environ.items()
+               if not k.startswith(("_MEI", "_PYI", "PYINSTALLER"))}
         subprocess.Popen(
-            ["cmd", "/c", helper],
+            ["cmd", "/c", helper], env=env,
             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         self.on_close()
 
