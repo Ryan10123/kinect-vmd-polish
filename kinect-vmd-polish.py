@@ -27,7 +27,7 @@ import tkinter as tk
 import unicodedata
 import urllib.request
 
-VERSION = "1.71.0"
+VERSION = "1.71.1"
 UPDATE_REPO = "Ryan10123/kinect-vmd-polish"
 UPDATE_ASSET = "Kinect-VMD-Polish.exe"
 
@@ -4016,6 +4016,8 @@ class App(tk.Tk):
         help_menu = tk.Menu(bar, tearoff=0)
         help_menu.add_command(label=L("Keyboard shortcuts", "キーボードショートカット"),
                               command=self.shortcuts)
+        help_menu.add_command(label=L("Reading the graph", "グラフの読み方"),
+                              command=self.graph_help)
         help_menu.add_command(label=L("Check for updates", "アップデートを確認"),
                               command=lambda: self.check_for_updates())
         help_menu.add_command(label=L("About Kinect VMD Polish", "Kinect VMD Polish について"),
@@ -4024,6 +4026,28 @@ class App(tk.Tk):
 
         self.menubar = bar
         self.config(menu=bar)
+
+    def graph_help(self):
+        messagebox.showinfo(
+            self._t("Reading the graph"),
+            self._t(
+                "Left to right is frames; up and down is height.\n\n"
+                "Teal line: the floor (height 0). Feet should touch "
+                "it, not sink under it.\n"
+                "Orange dashed line: your floor-level clamp.\n"
+                "White line: body center height. Smooth wave is "
+                "good; spikes are tracking errors, flat stretches "
+                "are frozen tracking.\n"
+                "Orange line: left foot. Blue line: right foot.\n"
+                "Thick bars along the bottom: when each foot is "
+                "planted. Its line should sit flat on the floor "
+                "during its bar.\n"
+                "Amber bands: frozen sections. Pink bands: cuts. "
+                "Dark red edges: outside Start/End.\n\n"
+                "Hover shows the frame number. Scroll zooms, drag "
+                "pans, double-click resets.\n\n"
+                "Auto gets you close, but manual adjustment may be "
+                "required for optimal results."))
 
     def shortcuts(self):
         if self.cfg.get("lang") == "ja":
@@ -5990,6 +6014,21 @@ class App(tk.Tk):
         c.create_text(W - 18, Y(0) - 8, anchor="e", fill="#39c5bb", text=self._t("Floor"))
         c.create_line(30, Y(floor), W - 15, Y(floor), fill="#ffb86b", dash=(4, 3))
         c.create_text(W - 18, Y(floor) + 10, anchor="e", fill="#ffb86b", text=self._t("Floor level"))
+        # Legend (Ryan: in-app explanation was too vague).
+        legend = (("#e8f6f5", self._t("Center height")),
+                  ("#ffb86b", self._t("Left foot")),
+                  ("#6cb6ff", self._t("Right foot")),
+                  ("#39c5bb", self._t("Floor")),
+                  ("#3a2a10", self._t("Frozen")),
+                  ("#ff9ecf", self._t("Cut")))
+        lx = W - 150
+        c.create_rectangle(lx - 8, 12, W - 12, 12 + 15 * len(legend) + 6,
+                           fill="#0b1116", outline="#22303a")
+        for i, (color, label) in enumerate(legend):
+            yy = 22 + 15 * i
+            c.create_line(lx, yy, lx + 18, yy, fill=color, width=3)
+            c.create_text(lx + 24, yy, anchor="w", fill="#c9d6de",
+                          text=label, font=("TkDefaultFont", 8))
         # center height (white) - flat stretch = freeze, dive = walk to PC
         pts = []
         for f in sorted(self.series["センター"]):
