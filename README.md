@@ -50,8 +50,40 @@ Built for Kinect motion capture, works on any .vmd.
   Run: `python kinect-vmd-polish.py`
 - **Windows installer**: `Kinect-VMD-Polish-Setup-x.y.z.exe`
 - **Windows portable**: `Kinect-VMD-Polish.exe`
-- **Debian/Ubuntu/Mint**: `kinect-vmd-polish_x.y.z_all.deb`
+- **Debian/Ubuntu/Mint**: `kinect-vmd-polish_x.y.z_all.deb` (untested for now — built by CI, not yet run on a real Linux desktop; reports welcome)
   (`sudo apt install ./kinect-vmd-polish_x.y.z_all.deb`)
+
+## Install from the command line
+
+### Linux (Debian/Ubuntu/Mint)
+Download the `.deb` from the latest release, then:
+
+```sh
+sudo apt install ./kinect-vmd-polish_*_all.deb
+kinect-vmd-polish
+```
+
+Or run the raw script (needs Python 3.9+ and Tkinter):
+
+```sh
+sudo apt install python3 python3-tk
+python3 kinect-vmd-polish.py
+```
+
+### Windows
+Download `Kinect-VMD-Polish-Setup-x.y.z.exe` from the latest release
+and run it, or use the portable `Kinect-VMD-Polish.exe` directly.
+From PowerShell, in your Downloads folder:
+
+```powershell
+.\Kinect-VMD-Polish-Setup-*.exe
+```
+
+Or run the raw script (Python from python.org includes Tkinter):
+
+```powershell
+py kinect-vmd-polish.py
+```
 
 ## Dependencies
 
