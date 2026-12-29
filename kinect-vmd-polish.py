@@ -21,6 +21,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+import webbrowser
 import os
 import struct
 import tkinter as tk
@@ -4018,6 +4019,10 @@ class App(tk.Tk):
                               command=self.shortcuts)
         help_menu.add_command(label=L("Reading the graph", "グラフの読み方"),
                               command=self.graph_help)
+        help_menu.add_command(label=L("Wiki / documentation", "Wiki / ドキュメント"),
+                              command=lambda: webbrowser.open(
+                                  "https://github.com/Ryan10123/"
+                                  "kinect-vmd-polish/wiki"))
         help_menu.add_command(label=L("Check for updates", "アップデートを確認"),
                               command=lambda: self.check_for_updates())
         help_menu.add_command(label=L("About Kinect VMD Polish", "Kinect VMD Polish について"),
