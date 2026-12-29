@@ -24,7 +24,7 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/')
         shell: pwsh
         run: |
-          $v = python -c "import re;print(re.search(r'VERSION = \"(.*?)\"', open('kinect-vmd-polish.py',encoding='utf-8').read()).group(1))"
+          $v = python -c "import ast;tree=ast.parse(open('kinect-vmd-polish.py',encoding='utf-8').read());print([n.value.value for n in tree.body if isinstance(n,ast.Assign) and getattr(n.targets[0],'id','')=='VERSION'][0])"
           if ("v$v" -ne "${{ github.ref_name }}") { throw "tag ${{ github.ref_name }} != script v$v" }
       - run: pyinstaller --onefile --windowed --name "Kinect VMD Polish" --icon kinect-vmd-polish.ico kinect-vmd-polish.py
       - name: Install Inno Setup
