@@ -46,10 +46,33 @@ Built for Kinect motion capture, works on any .vmd.
 
 ## Versions
 
-- **Portable**: `kinect-vmd-polish.py` — one Python file, needs Python 3.
+- **Portable**: `kinect-vmd-polish.py` — one Python file.
   Run: `python kinect-vmd-polish.py`
-- **Installable**: `Kinect-VMD-Polish-Setup-x.y.z.exe` — Windows installer, no
-  Python needed. Still Python inside, packaged with PyInstaller.
+- **Windows installer**: `Kinect-VMD-Polish-Setup-x.y.z.exe`
+- **Windows portable**: `Kinect-VMD-Polish.exe`
+- **Debian/Ubuntu/Mint**: `kinect-vmd-polish_x.y.z_all.deb`
+  (`sudo apt install ./kinect-vmd-polish_x.y.z_all.deb`)
+
+## Dependencies
+
+- **Windows installer / portable exe**: none. Python and Tk are
+  bundled inside with PyInstaller. Windows 10/11, 64-bit.
+- **.deb**: `python3 (>= 3.9)` and `python3-tk`, pulled in
+  automatically by apt.
+- **Raw script**: Python 3.9+ with Tkinter
+  (Windows: included with python.org Python;
+  Debian/Ubuntu/Mint: `sudo apt install python3-tk`).
+- No other libraries. Everything else is the Python standard library.
+
+## Version numbers
+
+- Three-part versions (`1.71.1`) are stable releases.
+- Four-part versions with three dots (`1.70.5.1`) are unstable/test
+  releases.
+- A letter suffix (`1.71.2a`) means an automated release: built and
+  published by an automated run without Ryan10123 reviewing it first.
+  Bugs in letter-suffix releases are the AI's fault; Ryan10123 reviews
+  and fixes in the morning.
 
 ## Settings
 
