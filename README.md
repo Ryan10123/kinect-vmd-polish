@@ -77,3 +77,11 @@ both.
 
 Icon: Lucide "footprints" (ISC License, https://lucide.dev);
 license text in `LICENSE-icon.txt`.
+
+## AI disclosure
+
+This tool was built with AI assistance (Muse by Meta wrote much of
+the code), directed, tested, and shaped by Ryan McBride against real
+Kinect captures. Design decisions, algorithm behavior, and what
+shipped were his calls. It's free either way; the disclosure is
+there so you know what you're downloading.
