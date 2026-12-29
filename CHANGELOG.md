@@ -21,6 +21,13 @@ also with dynamic foot-lock), outputs re-parsed, frame counts and foot
 heights checked. From v1.13.0 the GUI was also smoke-tested under Xvfb
 (open, cut, undo, preset, model load, save, zoom/pan/hover).
 
+## v1.72.0 — Linux .deb + docs (Ryan, 2026-12-28)
+- Feature build packaging the evening's work: Debian package
+  (packaging/build-deb.sh, CI builds and attaches .deb on
+  every release), dependencies listed, command-line install
+  instructions for Linux and Windows, letter-suffix
+  automated-release convention documented.
+
 ## v1.71.1 — graph legend + help (Ryan, 2026-12-28)
 - Graph now has an on-canvas legend (center, left/right
   foot, floor, frozen, cut) and Help > Reading the graph
