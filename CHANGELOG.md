@@ -21,6 +21,15 @@ also with dynamic foot-lock), outputs re-parsed, frame counts and foot
 heights checked. From v1.13.0 the GUI was also smoke-tested under Xvfb
 (open, cut, undo, preset, model load, save, zoom/pan/hover).
 
+## v1.71.0 — batch folder + drag-and-drop (Ryan, 2026-12-28)
+- File > Batch clean folder: cleans every .vmd in a folder
+  (skipping _fixed outputs) with current settings.
+- Drag-and-drop onto the window (Windows): one .vmd loads,
+  several offer batch clean, .pmx loads as model.
+- Evidence: py_compile + --selftest pass; Xvfb smoke +
+  batch_fix on two dance-capture copies both produced
+  outputs. Drag-drop itself needs Ryan's Windows test.
+
 ## v1.70.6 — stable rollup (Ryan, 2026-12-28)
 - Stable release rolling up the 1.70.5.x test series:
   dark theme, OLED black theme, theme persistence fix,
