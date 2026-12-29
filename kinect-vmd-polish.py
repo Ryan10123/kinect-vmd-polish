@@ -27,7 +27,7 @@ import tkinter as tk
 import unicodedata
 import urllib.request
 
-VERSION = "1.70.6"
+VERSION = "1.71.0"
 UPDATE_REPO = "Ryan10123/kinect-vmd-polish"
 UPDATE_ASSET = "Kinect-VMD-Polish.exe"
 
@@ -3706,6 +3706,7 @@ class App(tk.Tk):
         # Quiet update check shortly after launch; only speaks
         # up when a newer release exists (Help > Check for
         # updates is the manual path).
+        self._enable_drag_drop()
         self.after(2000, lambda: self.check_for_updates(quiet=True))
 
     def _model_label_text(self, path):
@@ -3927,6 +3928,9 @@ class App(tk.Tk):
                               accelerator="Ctrl+S", command=self.save)
         file_menu.add_command(label=L("Batch clean…", "一括修正…"),
                               accelerator="Ctrl+B", command=self.batch)
+        file_menu.add_command(
+            label=L("Batch clean folder…", "フォルダ一括修正…"),
+            command=self.batch_folder)
         file_menu.add_command(label=L("Append motion…", "モーションを追加…"),
                               command=self.append_btn)
         file_menu.add_command(label=L("Load settings note…", "設定メモを読み込む…"),
@@ -5082,6 +5086,94 @@ class App(tk.Tk):
         self.refresh_presets()
         messagebox.showinfo("Kinect VMD Polish", f"Imported {len(clean)} presets.")
 
+    def batch_folder(self):
+        """Clean every .vmd in a folder with current settings."""
+        folder = filedialog.askdirectory(
+            parent=self, title="Folder of motion files to clean")
+        if not folder:
+            return
+        paths = sorted(
+            os.path.join(folder, name) for name in os.listdir(folder)
+            if name.lower().endswith(".vmd")
+            and "_fixed" not in name.lower())
+        if not paths:
+            messagebox.showinfo(
+                "Batch clean folder",
+                "No .vmd files in that folder.")
+            return
+        if messagebox.askyesno(
+                "Batch clean folder",
+                f"Clean {len(paths)} motion file(s) in:\n{folder}\n\n"
+                "Outputs land next to each source as _fixed.vmd; "
+                "originals are never overwritten."):
+            self.batch(paths=paths)
+
+    def _handle_dropped(self, paths):
+        vmds = [p for p in paths if p.lower().endswith(".vmd")]
+        pmxs = [p for p in paths if p.lower().endswith(".pmx")]
+        for p in pmxs[:1]:
+            self.load_model_path(p)
+        if len(vmds) == 1:
+            self.load_path(vmds[0])
+        elif len(vmds) > 1:
+            if messagebox.askyesno(
+                    "Batch clean",
+                    f"Clean {len(vmds)} dropped motion files with "
+                    "the current settings?"):
+                self.batch(paths=vmds)
+
+    def _enable_drag_drop(self):
+        """Windows Explorer drag-and-drop via WM_DROPFILES.
+        No-op elsewhere; failures never block startup."""
+        if os.name != "nt":
+            return
+        try:
+            import ctypes
+            from ctypes import wintypes
+            user32 = ctypes.windll.user32
+            shell32 = ctypes.windll.shell32
+            hwnd = self.winfo_id()
+            shell32.DragAcceptFiles(hwnd, True)
+            WNDPROC = ctypes.WINFUNCTYPE(
+                ctypes.c_ssize_t, wintypes.HWND, wintypes.UINT,
+                wintypes.WPARAM, wintypes.LPARAM)
+            GWLP_WNDPROC = -4
+            user32.GetWindowLongPtrW.restype = ctypes.c_ssize_t
+            user32.SetWindowLongPtrW.restype = ctypes.c_ssize_t
+            old_proc = user32.GetWindowLongPtrW(hwnd, GWLP_WNDPROC)
+            WM_DROPFILES = 0x0233
+
+            def wndproc(h, msg, wparam, lparam):
+                if msg == WM_DROPFILES:
+                    try:
+                        count = shell32.DragQueryFileW(
+                            wparam, 0xFFFFFFFF, None, 0)
+                        paths = []
+                        for i in range(count):
+                            length = shell32.DragQueryFileW(
+                                wparam, i, None, 0)
+                            buf = ctypes.create_unicode_buffer(
+                                length + 1)
+                            shell32.DragQueryFileW(
+                                wparam, i, buf, length + 1)
+                            paths.append(buf.value)
+                        shell32.DragFinish(wparam)
+                        self.after(0, lambda: self._handle_dropped(
+                            paths))
+                    except Exception:
+                        pass
+                    return 0
+                return user32.CallWindowProcW(
+                    old_proc, h, msg, wparam, lparam)
+
+            self._drop_wndproc = WNDPROC(wndproc)
+            user32.SetWindowLongPtrW(
+                hwnd, GWLP_WNDPROC,
+                ctypes.cast(self._drop_wndproc,
+                            ctypes.c_void_p).value)
+        except Exception:
+            pass
+
     def append_btn(self):
         if not self.src.get():
             messagebox.showwarning("Kinect VMD Polish", "Open a motion file first.")
@@ -5281,7 +5373,7 @@ class App(tk.Tk):
         ]
         messagebox.showinfo("Motion stats", "\n".join(lines))
 
-    def batch(self):
+    def batch(self, paths=None):
         try:
             if self.end.get() < self.start.get() or self.start.get() < 0:
                 messagebox.showwarning(
@@ -5297,8 +5389,9 @@ class App(tk.Tk):
                 "Dynamic foot-lock needs a model for ankle height. "
                 "Open a model (.pmx) first, or turn foot-lock off.")
             return
-        paths = filedialog.askopenfilenames(parent=self, title="Select motion files to clean with the current settings",
-            filetypes=[("VMD motion", "*.vmd")])
+        if paths is None:
+            paths = filedialog.askopenfilenames(parent=self, title="Select motion files to clean with the current settings",
+                filetypes=[("VMD motion", "*.vmd")])
         if not paths:
             return
         # End untouched at the loaded file's last frame means "to the
