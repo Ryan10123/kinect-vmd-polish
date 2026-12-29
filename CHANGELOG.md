@@ -21,6 +21,18 @@ also with dynamic foot-lock), outputs re-parsed, frame counts and foot
 heights checked. From v1.13.0 the GUI was also smoke-tested under Xvfb
 (open, cut, undo, preset, model load, save, zoom/pan/hover).
 
+## v1.70.5.3 — updater env fix (test, Ryan, 2026-12-28)
+- Real relaunch bug: PyInstaller onefile env vars (_MEIPASS
+  etc.) inherited through the helper batch made the new exe
+  look for python312.dll in the old process's temp dir.
+  Helper now strips _MEI*/_PYI*/PYINSTALLER* from the
+  environment and clears them in the batch before relaunch.
+  The 5.1 delay was not the fix; 5.2 update hit it again.
+- Evidence: py_compile + --selftest pass. Ryan's update
+  test from 5.2 pending; note 5.2's helper still has the
+  bug, so updating TO 5.3 may error once on relaunch, and
+  the update after that is the clean test.
+
 ## v1.70.5.2 — OLED black theme (test, Ryan, 2026-12-28)
 - Theme is now Light / Dark / OLED black radio in Options,
   remembered; old dark_theme setting migrates to Dark.
