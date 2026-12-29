@@ -28,7 +28,7 @@ import tkinter as tk
 import unicodedata
 import urllib.request
 
-VERSION = "1.71.1"
+VERSION = "1.72.0"
 UPDATE_REPO = "Ryan10123/kinect-vmd-polish"
 UPDATE_ASSET = "Kinect-VMD-Polish.exe"
 
