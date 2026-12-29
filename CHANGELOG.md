@@ -22,6 +22,8 @@ heights checked. From v1.13.0 the GUI was also smoke-tested under Xvfb
 (open, cut, undo, preset, model load, save, zoom/pan/hover).
 
 ## v1.70.5.1 — updater relaunch race fix (Ryan, 2026-12-28)
+- Dark theme paint fix: labels/scroll area/entry fields were
+  staying white (invalid option aborted label repaint).
 - Update helper now waits 2s after the old process exits
   before swapping/relaunching, and retries the move until it
   succeeds. Fixes the one-time PyInstaller temp DLL error
