@@ -60,5 +60,5 @@ if errorlevel 1 (
   exit /b 1
 )
 echo.
-echo Done: Output\Kinect-VMD-Polish-Setup-1.70.5.3.exe
+echo Done: Output\Kinect-VMD-Polish-Setup-1.70.5.4.exe
 pause
