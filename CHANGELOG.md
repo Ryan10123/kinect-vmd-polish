@@ -22,7 +22,9 @@ heights checked. From v1.13.0 the GUI was also smoke-tested under Xvfb
 (open, cut, undo, preset, model load, save, zoom/pan/hover).
 
 ## v1.70.5.4 — updater proof test (test, Ryan, 2026-12-28)
-- No functional change. Exists so the update from 5.3,
+- Theme persistence fix: config sanitizer was dropping
+  theme/dark_theme on load, so the choice never stuck.
+- Exists so the update from 5.3,
   run by the fixed helper, proves or disproves the env fix.
 
 ## v1.70.5.3 — updater env fix (test, Ryan, 2026-12-28)
