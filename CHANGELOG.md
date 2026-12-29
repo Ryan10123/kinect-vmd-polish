@@ -21,6 +21,14 @@ also with dynamic foot-lock), outputs re-parsed, frame counts and foot
 heights checked. From v1.13.0 the GUI was also smoke-tested under Xvfb
 (open, cut, undo, preset, model load, save, zoom/pan/hover).
 
+## v1.70.5.1 — updater relaunch race fix (Ryan, 2026-12-28)
+- Update helper now waits 2s after the old process exits
+  before swapping/relaunching, and retries the move until it
+  succeeds. Fixes the one-time PyInstaller temp DLL error
+  Ryan hit auto-relaunching into 1.70.5 (manual launch fine).
+- Evidence: py_compile + --selftest pass. Ryan's update
+  test from 1.70.5 pending.
+
 ## v1.70.5 — dark theme (test update, Ryan, 2026-12-28)
 - Options > Dark theme toggle, remembered between launches.
   Walks every widget and repaints from a palette; graph canvas
@@ -31,6 +39,10 @@ heights checked. From v1.13.0 the GUI was also smoke-tested under Xvfb
   Check for updates and self-update.
 - Evidence: py_compile + --selftest pass; Xvfb GUI smoke
   toggled dark (#1e1e1e) and back to light, cfg persisted.
+  Ryan's 1.70.4 offered the update on launch, downloaded and
+  swapped; auto-relaunch hit a PyInstaller temp DLL error
+  once, manual launch opened v1.70.5 fine (screenshot).
+  Helper relaunch delay fix candidate for 1.70.5.1.
 
 ## v1.70.4 — in-app updater via GitHub Releases (Ryan, 2026-12-28)
 - Help > Check for updates, plus a quiet check 2s after launch
