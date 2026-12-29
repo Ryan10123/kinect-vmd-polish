@@ -1,0 +1,17 @@
+Kinect VMD Polish — Kinectモーションキャプチャ修正ツール
+
+Kinectでキャプチャしたモーションの「静止した冒頭」「PCに戻る歩行」
+「つま先立ち」「床へのめり込み」をまとめて修正できる無料ツールです。
+モデル(.pmx)から足首の高さを読み取り、接地した足を床に合わせる
+動的フットロック付き。スムージング、キーフレーム間引き、左右反転、
+速度変更、区間カット、プリセット、一括修正にも対応しています。
+
+元ファイルは上書きされません。日本語表示対応。
+ポータブル版(Python)とインストーラー版があります。
+
+---
+Kinect VMD Polish — clean up Kinect motion capture for MikuMikuDance.
+Trim frozen starts and walk-to-PC endings, fix tiptoeing and floor
+clipping, dynamic foot-lock from the model's ankle height, smoothing,
+keyframe thinning, mirroring, speed change, section cuts, presets,
+and batch cleaning. Originals are never overwritten.
