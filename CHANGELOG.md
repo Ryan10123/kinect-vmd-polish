@@ -21,6 +21,12 @@ also with dynamic foot-lock), outputs re-parsed, frame counts and foot
 heights checked. From v1.13.0 the GUI was also smoke-tested under Xvfb
 (open, cut, undo, preset, model load, save, zoom/pan/hover).
 
+## v1.71.1 — graph legend + help (Ryan, 2026-12-28)
+- Graph now has an on-canvas legend (center, left/right
+  foot, floor, frozen, cut) and Help > Reading the graph
+  explains lines, contact bars, bands, and what good looks
+  like. In-app explanation was too vague (Ryan).
+
 ## v1.71.0 — batch folder + drag-and-drop (Ryan, 2026-12-28)
 - File > Batch clean folder: cleans every .vmd in a folder
   (skipping _fixed outputs) with current settings.
