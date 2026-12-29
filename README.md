@@ -50,7 +50,7 @@ Built for Kinect motion capture, works on any .vmd.
   Run: `python kinect-vmd-polish.py`
 - **Windows installer**: `Kinect-VMD-Polish-Setup-x.y.z.exe`
 - **Windows portable**: `Kinect-VMD-Polish.exe`
-- **Debian/Ubuntu/Mint**: `kinect-vmd-polish_x.y.z_all.deb` (untested for now — built by CI, not yet run on a real Linux desktop; reports welcome)
+- **Debian/Ubuntu/Mint**: `kinect-vmd-polish_x.y.z_all.deb` (tested only in a Debian VM: package extracts, selftest passes, GUI launches. Not yet run on a real Linux desktop; reports welcome)
   (`sudo apt install ./kinect-vmd-polish_x.y.z_all.deb`)
 
 ## Install from the command line
