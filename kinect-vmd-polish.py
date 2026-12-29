@@ -2795,7 +2795,7 @@ DEFAULTS = {"raise": 0.0, "floor": 0.0, "guide": True, "easy_mode": False, "bare
             "mirror": False, "smart_thin": False,
             "linear_interp": False, "strip_single": False,
             "rename_model": False, "auto_algorithm": "precise",
-            "last_dir": "", "last_model": "", "presets": {}, "lang": "en", "recent": [], "recent_models": [], "last_output_dir": "",
+            "last_dir": "", "last_model": "", "presets": {}, "lang": "en", "theme": "light", "dark_theme": False, "recent": [], "recent_models": [], "last_output_dir": "",
             "width": 920, "height": 900, "dismissed_popups": {},
             "x": None, "y": None, "geometry_saved": False}
 
@@ -2893,6 +2893,11 @@ def _sanitize_config(cfg):
             out[key] = cfg[key]
     if cfg.get("lang") in ("en", "ja"):
         out["lang"] = cfg["lang"]
+    if cfg.get("theme") in ("light", "dark", "oled"):
+        out["theme"] = cfg["theme"]
+    elif cfg.get("dark_theme") is True:
+        out["theme"] = "dark"
+    out["dark_theme"] = out["theme"] != "light"
     for key in ("recent", "recent_models"):
         v = cfg.get(key)
         if isinstance(v, list):
