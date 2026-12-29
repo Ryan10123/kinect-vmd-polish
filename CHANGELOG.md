@@ -21,6 +21,17 @@ also with dynamic foot-lock), outputs re-parsed, frame counts and foot
 heights checked. From v1.13.0 the GUI was also smoke-tested under Xvfb
 (open, cut, undo, preset, model load, save, zoom/pan/hover).
 
+## v1.70.5.2 — OLED black theme (test, Ryan, 2026-12-28)
+- Theme is now Light / Dark / OLED black radio in Options,
+  remembered; old dark_theme setting migrates to Dark.
+  OLED palette is true #000000 background for OLED displays,
+  picked manually (panel type is not reliably detectable).
+- Also the first update run by the fixed relaunch helper
+  (1.70.5.1's), since 1.70.5's old helper ran the 5.1 update
+  and hit the DLL error again.
+- Evidence: py_compile + --selftest pass; Xvfb theme cycle
+  dark #1e1e1e / oled #000000 / light #f0f0f0 verified.
+
 ## v1.70.5.1 — updater relaunch race fix (Ryan, 2026-12-28)
 - Dark theme paint fix: labels/scroll area/entry fields were
   staying white (invalid option aborted label repaint).
