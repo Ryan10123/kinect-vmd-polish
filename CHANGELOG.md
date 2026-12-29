@@ -21,6 +21,17 @@ also with dynamic foot-lock), outputs re-parsed, frame counts and foot
 heights checked. From v1.13.0 the GUI was also smoke-tested under Xvfb
 (open, cut, undo, preset, model load, save, zoom/pan/hover).
 
+## v1.70.5 — dark theme (test update, Ryan, 2026-12-28)
+- Options > Dark theme toggle, remembered between launches.
+  Walks every widget and repaints from a palette; graph canvas
+  already dark in both themes; severity colors unchanged;
+  status line neutral color theme-aware.
+- Pushed as the first real test of the in-app updater:
+  1.70.4 installs should offer 1.70.5 on launch / Help >
+  Check for updates and self-update.
+- Evidence: py_compile + --selftest pass; Xvfb GUI smoke
+  toggled dark (#1e1e1e) and back to light, cfg persisted.
+
 ## v1.70.4 — in-app updater via GitHub Releases (Ryan, 2026-12-28)
 - Help > Check for updates, plus a quiet check 2s after launch
   that only speaks up when a newer release exists. Checks
@@ -35,8 +46,15 @@ heights checked. From v1.13.0 the GUI was also smoke-tested under Xvfb
   version synced (was stale at 1.70.1).
 - Evidence: py_compile + --selftest pass; updater logic unit
   check (version compare, download verify, hash-mismatch
-  refusal deletes partial). Live release/update cycle pending
-  repo creation + Ryan's Windows test.
+  refusal deletes partial). Published 2026-12-28 as first
+  public release at github.com/Ryan10123/kinect-vmd-polish
+  with AI disclosure ("vibecoded"); Actions build succeeded
+  (54s) after utf-8 + PowerShell quoting workflow fixes;
+  assets Setup exe 13.1 MB, portable exe 11.5 MB, .py.
+  fetch_latest_release verified live against the release
+  (version, size, sha256 digest). Old-releases archive
+  pre-release added (126 versions v1.8.2-v1.70.3 zip).
+  Ryan's install + in-app update test pending.
 
 ## v1.70.3 — efficiency + honest no-model verdict (Ryan, 2026-12-28)
 - Ryan: UI sluggish as features accumulated; Barefoot tick took
