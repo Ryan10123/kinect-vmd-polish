@@ -1,5 +1,7 @@
 # Kinect VMD Polish
 
+Announcement: My first MMD music video is out now: Miku X Breaking Bad — https://youtu.be/N4g-5efodkQ
+
 Clean up a Kinect-captured MikuMikuDance motion (.vmd) file.
 Built for Kinect motion capture, works on any .vmd.
 (Formerly VMD Fixer; renamed in v1.63.0.)
